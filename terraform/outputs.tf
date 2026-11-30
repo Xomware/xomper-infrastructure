@@ -39,12 +39,6 @@ output "website_url" {
   value       = "https://${local.domain_name}"
 }
 
-# KMS
-output "kms_key_arn" {
-  description = "KMS key ARN for encryption"
-  value       = aws_kms_key.web_app.arn
-}
-
 # IAM Roles
 output "lambda_role_arn" {
   description = "IAM role ARN for API Lambda functions"

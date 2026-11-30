@@ -100,20 +100,6 @@ data "aws_iam_policy_document" "github_actions_frontend" {
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/xomper/api/*",
     ]
   }
-
-  # Decrypt covers the SecureString parameters; GenerateDataKey and Encrypt
-  # cover writing to the site bucket, which is KMS-encrypted -- s3:PutObject
-  # alone fails there with an AccessDenied on kms:GenerateDataKey.
-  statement {
-    sid    = "UseWebAppKey"
-    effect = "Allow"
-    actions = [
-      "kms:Decrypt",
-      "kms:Encrypt",
-      "kms:GenerateDataKey",
-    ]
-    resources = [aws_kms_alias.web_app.target_key_arn]
-  }
 }
 
 resource "aws_iam_role_policy" "github_actions_frontend" {
