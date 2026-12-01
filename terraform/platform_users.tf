@@ -37,8 +37,7 @@ resource "aws_dynamodb_table" "platform_users" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   # User-authored state that nothing can reconstruct, unlike the warehouse
@@ -81,8 +80,7 @@ resource "aws_dynamodb_table" "platform_follows" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {

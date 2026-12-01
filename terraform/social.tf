@@ -29,8 +29,7 @@ resource "aws_dynamodb_table" "social" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   # User-authored relationships that nothing can reconstruct. Unlike the

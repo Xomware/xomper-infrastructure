@@ -89,8 +89,7 @@ resource "aws_dynamodb_table" "players" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   # Deviation from the house default, stated rather than silent: PITR is OFF.
@@ -124,8 +123,7 @@ resource "aws_dynamodb_table" "stats_current" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   # PITR off for the same reason as the players table: derived from a public

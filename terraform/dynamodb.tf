@@ -1,11 +1,7 @@
 # =============================================================================
 # DynamoDB Tables for Supabase Migration
-# All tables use PAY_PER_REQUEST billing, KMS encryption, and PITR.
+# All tables use PAY_PER_REQUEST billing and PITR.
 # =============================================================================
-
-locals {
-  dynamodb_kms_key_arn = aws_kms_key.web_app.arn
-}
 
 # --- Profiles ---
 resource "aws_dynamodb_table" "profiles" {
@@ -20,8 +16,7 @@ resource "aws_dynamodb_table" "profiles" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -44,8 +39,7 @@ resource "aws_dynamodb_table" "whitelisted_users" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -79,8 +73,7 @@ resource "aws_dynamodb_table" "rule_proposals" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -109,8 +102,7 @@ resource "aws_dynamodb_table" "rule_votes" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -139,8 +131,7 @@ resource "aws_dynamodb_table" "taxi_steal_requests" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -169,8 +160,7 @@ resource "aws_dynamodb_table" "draft_history" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -199,8 +189,7 @@ resource "aws_dynamodb_table" "matchup_history" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -229,8 +218,7 @@ resource "aws_dynamodb_table" "season_standings" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -259,8 +247,7 @@ resource "aws_dynamodb_table" "league_champions" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -295,8 +282,7 @@ resource "aws_dynamodb_table" "notification_log" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -329,8 +315,7 @@ resource "aws_dynamodb_table" "worldcup_snapshots" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -379,8 +364,7 @@ resource "aws_dynamodb_table" "ai_reports" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -423,8 +407,7 @@ resource "aws_dynamodb_table" "ai_memories" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -453,8 +436,7 @@ resource "aws_dynamodb_table" "device_tokens" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -480,8 +462,7 @@ resource "aws_dynamodb_table" "clt_settings" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = local.dynamodb_kms_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
